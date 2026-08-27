@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organizational and Marketing Strategies: A Local Company Analysis</title>
+<style>
+  :root{
+    --desk:#DDE3DE;
+    --paper:#FDFDFB;
+    --ink:#1C2B33;
+    --rule:#B9C6CC;
+    --stamp:#A5342A;
+    --canary:#F5DE8C;
+    --ledger:#2E5F7E;
+    --muted:#62747E;
+    --muted-strong:#57676F;
+    --field:#7F929C;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--desk);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.55;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 64px}
+
+  /* ---------- Letterhead ---------- */
+  .letterhead{
+    background:var(--paper);
+    border:1px solid var(--rule);
+    border-bottom:none;
+    padding:18px 22px 14px;
+  }
+  .lh-top{
+    display:flex;justify-content:space-between;align-items:baseline;
+    gap:12px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .lh-title{
+    font-family:var(--serif);
+    font-size:clamp(26px,6vw,40px);
+    line-height:1.05;
+    margin:6px 0 2px;
+    letter-spacing:-.01em;
+  }
+  .lh-subtitle{
+    font-family:var(--serif);font-style:italic;
+    font-size:clamp(15px,3.4vw,19px);color:var(--ledger);
+    margin:1px 0 3px;
+  }
+  .lh-sub{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
+
+  .notice{
+    background:var(--canary);
+    border:1px solid var(--rule);
+    border-top:none;border-bottom:none;
+    padding:11px 22px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    line-height:1.5;
+    display:flex;gap:10px;align-items:flex-start;
+  }
+  .notice b{color:var(--stamp);letter-spacing:.06em}
+
+  /* ---------- Progress rail ---------- */
+  .rail{
+    background:var(--paper);
+    border:1px solid var(--rule);
+    border-bottom:none;
+    padding:10px 14px;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .rail ol{display:flex;flex-wrap:wrap;gap:0 2px;margin:0;padding:0;list-style:none}
+  @media(max-width:640px){.rail ol{flex-wrap:nowrap;min-width:max-content}}
+  .rail li{position:relative}
+  .rail button{
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+    background:none;border:none;padding:6px 12px;cursor:pointer;
+    color:var(--muted);border-bottom:2px solid transparent;
+    white-space:nowrap;
+  }
+  .rail button[disabled]{cursor:not-allowed;opacity:.45}
+  .rail button.done{color:var(--ledger)}
+  .rail button.here{color:var(--ink);border-bottom-color:var(--stamp);font-weight:700}
+  .rail button:focus-visible{outline:2px solid var(--ledger);outline-offset:2px}
+
+  /* ---------- Form card ---------- */
+  .card{
+    background:var(--paper);
+    border:1px solid var(--rule);
+    padding:26px 22px 22px;
+    position:relative;
+    overflow:hidden;
+  }
+  .sec-no{
+    font-family:var(--mono);font-size:11px;letter-spacing:.18em;
+    color:var(--stamp);text-transform:uppercase;
+  }
+  .sec-h{
+    font-family:var(--serif);
+    font-size:clamp(22px,5vw,31px);
+    line-height:1.15;margin:3px 0 8px;
+  }
+  .sec-h:focus{outline:none}
+  .sec-lead{color:var(--muted);font-size:14.5px;margin:0 0 20px;max-width:60ch}
+  .sec-lead em{color:var(--ink);font-style:normal;background:var(--canary);padding:0 3px}
+
+  .field{margin-bottom:18px}
+  .field > label, .grp-label{
+    display:block;
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink);margin-bottom:5px;
+  }
+  .hint{font-size:13px;color:var(--muted);margin:0 0 7px;max-width:62ch}
+  input[type=text], textarea, select{
+    width:100%;
+    font-family:var(--mono);font-size:14px;
+    color:var(--ink);background:#fff;
+    border:1px solid var(--field);
+    border-radius:0;
+    padding:9px 10px;
+    line-height:1.5;
+  }
+  textarea{resize:vertical;min-height:66px}
+  .quad textarea{min-height:52px}
+  textarea[rows="2"]{min-height:52px}
+  input:focus, textarea:focus, select:focus{outline:2px solid var(--ledger);outline-offset:-1px;border-color:var(--ledger)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:620px){.row2{grid-template-columns:1fr}}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+  .chip{
+    font-family:var(--mono);font-size:12px;
+    background:#fff;border:1px solid var(--field);
+    padding:6px 11px;cursor:pointer;color:var(--muted);
+  }
+  .chip[aria-pressed="true"]{background:var(--canary);border-color:var(--ink);color:var(--ink);font-weight:700}
+  .chip:focus-visible{outline:2px solid var(--ledger);outline-offset:2px}
+
+  /* SWOT + growth grids */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+  @media(max-width:620px){.grid2{grid-template-columns:1fr}}
+  .quad{border:1px solid var(--rule);padding:11px}
+  .quad h3{
+    margin:0 0 2px;font-family:var(--mono);font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase;
+  }
+  .quad .qtag{font-size:11px;color:var(--muted);display:block;margin-bottom:7px;font-family:var(--mono)}
+  .quad.s h4{color:var(--ledger)} .quad.w h4{color:var(--stamp)}
+  .quad.o h4{color:var(--ledger)} .quad.t h4{color:var(--stamp)}
+
+  .pick{
+    border:1px solid var(--field);background:#fff;text-align:left;
+    padding:13px;cursor:pointer;font-family:var(--sans);color:var(--ink);
+    display:block;width:100%;
+  }
+  .pick strong{display:block;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+  .pick span{font-size:13px;color:var(--muted);line-height:1.45}
+  .pick[aria-pressed="true"]{background:var(--canary);border-color:var(--ink);border-width:2px}
+  .pick[aria-pressed="true"] span{color:var(--ink)}
+  .pick:focus-visible{outline:2px solid var(--ledger);outline-offset:2px}
+  .axis{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:12px 0 2px}
+
+  /* Four Ps */
+  .pblock{border:1px solid var(--rule);border-left:3px solid var(--ink);padding:14px;margin-bottom:14px}
+  .pblock > h3{
+    font-family:var(--serif);font-size:21px;margin:0 0 2px;
+  }
+  .pblock .pdef{font-size:13px;color:var(--muted);margin:0 0 5px}
+  .pmap{font-size:13px;color:var(--ledger);margin:0 0 10px;line-height:1.5}
+  .pmap:empty{display:none}
+
+  /* Cohesion check */
+  .game{border:1px solid var(--rule);padding:16px;background:#fff}
+  .g-count{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+  .g-item{font-family:var(--serif);font-size:clamp(18px,4.2vw,23px);line-height:1.35;margin:10px 0 16px;min-height:2.2em}
+  .g-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  @media(max-width:560px){.g-btns{grid-template-columns:1fr 1fr}}
+  .g-btns button{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+    padding:13px 6px;background:#fff;border:1px solid var(--ink);cursor:pointer;color:var(--ink);
+  }
+  .g-btns button:hover:not(:disabled){background:var(--canary)}
+  .g-btns button:disabled{opacity:.4;cursor:default}
+  .g-fb{margin-top:13px;font-size:14px;min-height:3.6em;border-top:1px dashed var(--rule);padding-top:11px}
+  .g-fb .ok{color:var(--ledger);font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+  .g-fb .no{color:var(--stamp);font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+  .g-score{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:12px;letter-spacing:.06em}
+
+  /* nav + errors */
+  .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;padding-top:16px;border-top:1px solid var(--rule)}
+  .btn{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;
+    padding:12px 20px;cursor:pointer;border:1px solid var(--ink);
+    background:var(--ink);color:var(--paper);
+  }
+  .btn:hover{background:var(--ledger);border-color:var(--ledger)}
+  .btn.ghost{background:none;color:var(--muted);border-color:var(--rule)}
+  .btn.ghost:hover{background:none;color:var(--ink);border-color:var(--ink)}
+  .btn:focus-visible{outline:2px solid var(--stamp);outline-offset:2px}
+  .err{
+    color:var(--stamp);font-family:var(--mono);font-size:12.5px;
+    margin:14px 0 0;padding-left:11px;border-left:3px solid var(--stamp);
+  }
+  .err:empty{display:none}
+  .wordcount{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:4px}
+  .tut{border:1px solid var(--field);background:#fff;margin:0 0 14px}
+  .tut summary{
+    font-family:var(--mono);font-size:12px;letter-spacing:.05em;
+    padding:10px 13px;cursor:pointer;color:var(--ledger);
+  }
+  .tut[open] summary{border-bottom:1px solid var(--rule)}
+  .tut summary:focus-visible{outline:2px solid var(--ledger);outline-offset:-2px}
+  .tut-body{padding:13px 15px 15px;font-size:14px;line-height:1.6}
+  .tut-body p{margin:0 0 10px}
+  .anat{margin:0 0 12px;padding-left:20px}
+  .anat li{margin-bottom:3px}
+  .anat b{font-family:var(--mono);font-size:12.5px}
+  .ex{margin:0 0 8px;padding-left:11px;border-left:3px solid var(--rule)}
+  .ex.bad{border-left-color:var(--stamp)}
+  .ex.good{border-left-color:var(--ledger)}
+  .ex .tag{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;display:block;margin-bottom:1px;
+  }
+  .ex.bad .tag{color:var(--stamp)} .ex.good .tag{color:var(--ledger)}
+  .ex .why{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  .tut-note{background:var(--canary);padding:10px 12px;margin:0;font-size:13.5px}
+  .egbox{
+    font-size:13.5px;line-height:1.55;margin:8px 0 0;padding:10px 12px;
+    background:#fff;border:1px solid var(--rule);
+  }
+  .egbox:empty{display:none}
+  .egbox b{font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--ledger);display:block;margin-bottom:3px}
+  .capnote{color:var(--stamp);margin:7px 0 0}
+  .capnote:empty{display:none}
+  ::placeholder{color:var(--muted);opacity:1}
+  .wordcount.over{color:var(--stamp)}
+
+  /* stamp */
+  .stamp{
+    position:absolute;top:20px;right:34px;
+    font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.22em;
+    color:var(--stamp);border:2.5px solid var(--stamp);padding:5px 11px;
+    transform:rotate(-8deg);pointer-events:none;
+  }
+  @keyframes thud{
+    0%{transform:rotate(-16deg) scale(2.4);opacity:0}
+    55%{transform:rotate(-8deg) scale(.94);opacity:1}
+    100%{transform:rotate(-8deg) scale(1);opacity:1}
+  }
+  .stamp.anim{animation:thud .34s cubic-bezier(.2,.9,.3,1) both}
+  @media(prefers-reduced-motion:reduce){.stamp.anim{animation:none}}
+
+  /* Chromebook panels are wide but short (1366x768 leaves ~657px of viewport),
+     so tighten the masthead there to get the form above the fold. */
+  @media (min-width:641px) and (max-height:800px){
+    .letterhead{padding:12px 22px 10px}
+    .lh-title{font-size:clamp(22px,3.6vw,30px)}
+    .lh-subtitle{font-size:16px;margin:0 0 2px}
+    .lh-sub{font-size:11.5px}
+    .notice{padding:8px 22px;font-size:12px}
+    .rail{padding:6px 14px}
+    .card{padding:20px 22px 18px}
+    .sec-h{font-size:clamp(20px,3.6vw,26px);margin-bottom:6px}
+    .sec-lead{margin-bottom:15px}
+  }
+
+  /* :focus-visible needs Safari 15.4+. On an older iPad the keyboard focus ring
+     would vanish entirely, so state a plain :focus ring first and withdraw it for
+     mouse users only where :focus-visible is understood. Browsers that don't know
+     the selector discard that second rule and keep the ring — which is what we want. */
+  .rail button:focus, .chip:focus, .pick:focus, .alt summary:focus, .tut summary:focus{
+    outline:2px solid var(--ledger);outline-offset:2px;
+  }
+  .btn:focus{outline:2px solid var(--stamp);outline-offset:2px}
+  .rail button:focus:not(:focus-visible), .chip:focus:not(:focus-visible),
+  .pick:focus:not(:focus-visible), .alt summary:focus:not(:focus-visible),
+  .tut summary:focus:not(:focus-visible), .btn:focus:not(:focus-visible){outline:none}
+
+  /* On a phone the section label wraps and ran underneath the FILED stamp.
+     Shrink the stamp and reserve a gutter so every wrapped line clears it. */
+  @media (max-width:620px){
+    .stamp{font-size:11.5px;letter-spacing:.14em;padding:4px 8px;border-width:2px;top:16px;right:16px}
+    .sec-no{padding-right:118px;min-height:30px}
+  }
+
+  .hidden{display:none !important}
+
+  /* ---------- Brief / certificate ---------- */
+  .save-warn{
+    border:2px solid var(--stamp);background:#fff;padding:13px 15px;margin-bottom:18px;
+    font-family:var(--mono);font-size:13px;line-height:1.55;
+  }
+  .save-warn b{color:var(--stamp);letter-spacing:.08em}
+  .assign{border:1px solid var(--field);background:#fff;padding:16px 18px;margin-top:18px}
+  .assign h3{font-family:var(--serif);font-size:20px;margin:0 0 10px}
+  .steps{margin:0 0 12px;padding-left:21px;font-size:14.5px;line-height:1.6}
+  .steps li{margin-bottom:7px}
+  .assign-rule{
+    margin:0;padding:10px 12px;background:var(--canary);
+    font-size:13.5px;line-height:1.55;
+  }
+  .out{border:1px solid var(--rule);margin-top:20px;background:#fff}
+  .out-head{
+    display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
+    flex-wrap:wrap;padding:15px 16px;border-bottom:1px solid var(--rule);
+  }
+  .out-head h3{font-family:var(--serif);font-size:20px;margin:0 0 2px}
+  .out-head p{margin:0;font-size:13.5px;color:var(--muted);max-width:44ch}
+  .preview{background:var(--desk);padding:14px;overflow:auto}
+  .alt{border-top:1px solid var(--rule)}
+  .alt summary{
+    font-family:var(--mono);font-size:12px;letter-spacing:.06em;
+    padding:11px 16px;cursor:pointer;color:var(--ledger);
+  }
+  .alt summary:focus-visible{outline:2px solid var(--ledger);outline-offset:-2px}
+  .alt-body{padding:0 16px 16px}
+  .alt-body pre{
+    font-family:var(--mono);font-size:12.5px;line-height:1.6;
+    white-space:pre-wrap;word-break:break-word;
+    background:#fff;border:1px solid var(--rule);padding:13px;margin:10px 0 0;
+    max-height:340px;overflow:auto;color:var(--ink);
+  }
+  .preview canvas{display:block;width:100%;height:auto;box-shadow:0 1px 6px rgba(28,43,51,.18)}
+  .preview-badge{display:flex;justify-content:center}
+  .preview-badge canvas{max-width:400px;box-shadow:none}
+  .name-line{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:14px}
+
+  footer{
+    font-family:var(--mono);font-size:11.5px;color:var(--muted-strong);
+    text-align:center;margin-top:20px;letter-spacing:.06em;line-height:1.7;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="letterhead">
+    <div class="lh-top">
+      <span>Form 2&#8209;4P</span>
+      <span id="clock">Marketing: The Core &middot; Ch. 2</span>
+    </div>
+    <h1 class="lh-title">Organizational and Marketing Strategies</h1>
+    <p class="lh-subtitle">A Local Company Analysis</p>
+    <p class="lh-sub">One local company. Eight sections. About 30 minutes.</p>
+  </header>
+
+  <aside class="notice" aria-label="Important: saving your work">
+    <span aria-hidden="true">&#9888;</span>
+    <span><b>NOTHING IS SAVED.</b> Closing or refreshing this tab erases your work. At the end you&rsquo;ll save your work as images &mdash; do that before you close it.</span>
+  </aside>
+
+  <nav class="rail" aria-label="Sections">
+    <ol id="rail"></ol>
+  </nav>
+
+  <main class="card" id="card">
+    <div id="stampSlot"></div>
+
+    <!-- ============ 00 INTAKE ============ -->
+    <section class="sec" data-sec="0">
+      <p class="sec-no">Section 00 &middot; Intake</p>
+      <h2 class="sec-h">Open a file on a real company.</h2>
+      <p class="sec-lead">Pick the local company you chose for your four P&rsquo;s analysis. It needs to be one you can actually observe &mdash; a place you've walked into, ordered from, or driven past a hundred times.</p>
+
+      <div class="row2">
+        <div class="field">
+          <label for="analyst">Your name</label>
+          <input type="text" id="analyst" autocomplete="name" placeholder="First and last">
+        </div>
+        <div class="field">
+          <label for="company">Company name</label>
+          <input type="text" id="company" placeholder="e.g. Rutland's Hardware">
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="town">City or town</label>
+          <input type="text" id="town" placeholder="e.g. Bainbridge, GA">
+        </div>
+        <div class="field">
+          <label for="industry">Industry</label>
+          <select id="industry">
+            <option value="">Choose one&hellip;</option>
+            <option data-arch="food">Restaurant, caf&eacute;, or bakery</option>
+            <option data-arch="goods">Retail store (clothing, gifts, hardware, books)</option>
+            <option data-arch="goods">Grocery or convenience store</option>
+            <option data-arch="goods">Farm, nursery, or garden center</option>
+            <option data-arch="service">Salon, barber, or spa</option>
+            <option data-arch="service">Auto, HVAC, or other repair and trades</option>
+            <option data-arch="service">Professional services (accounting, legal, insurance, real estate)</option>
+            <option data-arch="service">Health, fitness, or wellness</option>
+            <option data-arch="service">Hotel, lodging, or campground</option>
+            <option data-arch="service">Entertainment or recreation</option>
+            <option data-arch="cause">Nonprofit or community organization</option>
+            <option data-arch="cause">Government or public service</option>
+            <option value="__other" data-arch="goods">Something else &mdash; let me type it</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field hidden" id="industryOtherWrap">
+        <label for="industryOther">Describe the industry</label>
+        <p class="hint">An industry is the group of companies with similar offerings.</p>
+        <input type="text" id="industryOther" placeholder="e.g. mobile pet grooming">
+      </div>
+
+      <div class="field">
+        <span class="grp-label" id="lbl-orgtype">Kind of organization</span>
+        <p class="hint">Chapter 2 sorts every organization into one of three buckets. Which one is yours?</p>
+        <div class="chips" id="orgtype" data-single="1" role="group" aria-labelledby="lbl-orgtype">
+          <button type="button" class="chip" aria-pressed="false" data-v="For-profit organization">For&#8209;profit</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Nonprofit organization">Nonprofit</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Government agency">Government agency</button>
+        </div>
+      </div>
+
+      <p class="err" id="e0" role="alert"></p>
+      <div class="nav">
+        <span></span>
+        <button class="btn" data-file="0">File section &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ============ 01 FOUNDATION ============ -->
+    <section class="sec hidden" data-sec="1">
+      <p class="sec-no">Section 01 &middot; Organizational foundation</p>
+      <h2 class="sec-h">Why does it exist?</h2>
+      <p class="sec-lead">Before strategy comes foundation: <em>core values</em>, <em>mission</em>, and <em>culture</em>. Some companies publish these; most small ones don&rsquo;t. Where they are missing, infer them from what the company actually does.</p>
+
+      <div class="field">
+        <span class="grp-label" id="lbl-values">Core values &mdash; choose up to three</span>
+        <p class="hint">The enduring principles that guide conduct over time. Judge by behavior, not slogans.</p>
+        <div class="chips" id="values" data-max="3" role="group" aria-labelledby="lbl-values">
+          <button type="button" class="chip" aria-pressed="false" data-v="Quality">Quality</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Integrity">Integrity</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Community">Community</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Innovation">Innovation</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Sustainability">Sustainability</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Service">Service</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Craftsmanship">Craftsmanship</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Fair dealing">Fair dealing</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Safety">Safety</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Tradition">Tradition</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Transparency">Transparency</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Speed">Speed</button>
+        </div>
+        <p class="hint capnote" id="values-note" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="mission">Mission statement</label>
+        <p class="hint">Write the one they have (or should have, if they don't already). Clear, concise, meaningful &mdash; and specific enough that a competitor couldn't use it word for word. Aim for 25 words or fewer.</p>
+        <textarea id="mission" placeholder="To ..."></textarea>
+        <div class="wordcount" id="mwc">0 words</div>
+      </div>
+
+      <div class="field">
+        <label for="culture">Organizational culture, in three words</label>
+        <p class="hint">The shared values, attitudes, and norms you'd notice as a customer or an employee.</p>
+        <input type="text" id="culture" placeholder="e.g. unhurried, first-name, no-nonsense">
+      </div>
+
+      <p class="err" id="e1" role="alert"></p>
+      <div class="nav">
+        <button class="btn ghost" data-back="1">&larr; Back</button>
+        <button class="btn" data-file="1">File section &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ============ 02 DIRECTION ============ -->
+    <section class="sec hidden" data-sec="2">
+      <p class="sec-no">Section 02 &middot; Organizational direction</p>
+      <h2 class="sec-h">What business is it really in?</h2>
+      <p class="sec-lead">The classic trap is answering too narrowly. A theater isn't in the movie business, it's in the entertainment business. Answer broadly enough that the company could survive a change in technology.</p>
+
+      <div class="field">
+        <label for="business">We are really in the &hellip; business</label>
+        <input type="text" id="business" placeholder="e.g. the keeping-people-fed-on-a-work-night business">
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="goaltype">Goal type you'd pursue</label>
+          <select id="goaltype">
+            <option value="">Choose one&hellip;</option>
+            <option>Profit</option>
+            <option>Sales (dollars or units)</option>
+            <option>Market share</option>
+            <option>Quality</option>
+            <option>Customer satisfaction</option>
+            <option>Employee welfare</option>
+            <option>Social responsibility</option>
+            <option>Efficiency</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="metric">Metric you'd put on the dashboard</label>
+          <select id="metric">
+            <option value="">Choose one&hellip;</option>
+            <option>Dollar sales</option>
+            <option>Unit sales</option>
+            <option>Dollar market share (%)</option>
+            <option>Repeat-customer rate</option>
+            <option>Average transaction size</option>
+            <option>Customer satisfaction score</option>
+            <option>Cost per new customer</option>
+            <option>Website or social engagement</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <details class="tut">
+          <summary>How to write a goal you can actually check &mdash; 30 seconds</summary>
+          <div class="tut-body">
+            <p>Every workable goal has four parts:</p>
+            <ol class="anat">
+              <li><b>The metric</b> &mdash; what you are counting.</li>
+              <li><b>The baseline</b> &mdash; where it stands now.</li>
+              <li><b>The target</b> &mdash; where you want it.</li>
+              <li><b>The date</b> &mdash; when you will check.</li>
+            </ol>
+            <p class="ex bad"><span class="tag">Weak</span>Increase sales.
+              <span class="why">No metric, no baseline, no date. A year from now nobody can say whether it worked.</span></p>
+            <p class="ex good"><span class="tag">Strong</span>Grow weekly sales from $9,000 to $11,000 by June 2027.
+              <span class="why">Four parts, and a manager could check it in an afternoon.</span></p>
+            <p class="tut-note"><strong>Can't get the real number?</strong> Small businesses rarely publish figures. Estimate it and say so &mdash; &ldquo;from roughly 30 customers a day.&rdquo; An honest estimate beats no baseline at all.</p>
+          </div>
+        </details>
+
+        <label for="goal">The goal you would set</label>
+        <p class="hint">Step into management for a minute. This is your recommendation for the year ahead, not something you found on their website &mdash; you may well be the first person to write it down. A goal without a number and a date is a wish, so put both in.</p>
+        <textarea id="goal" rows="2" placeholder="e.g. Raise repeat-customer rate from 31% to 40% by December 2026"></textarea>
+        <p class="egbox" id="goalEg"></p>
+      </div>
+
+      <p class="err" id="e2" role="alert"></p>
+      <div class="nav">
+        <button class="btn ghost" data-back="2">&larr; Back</button>
+        <button class="btn" data-file="2">File section &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ============ 03 SITUATION ============ -->
+    <section class="sec hidden" data-sec="3">
+      <p class="sec-no">Section 03 &middot; Planning, step 1</p>
+      <h2 class="sec-h">Where are we now?</h2>
+      <p class="sec-lead">A SWOT analysis, one item per cell. Strengths and weaknesses are <em>internal</em> &mdash; things the company controls. Opportunities and threats are <em>external</em> &mdash; things happening to it.</p>
+
+      <p class="axis">Internal &middot; controllable</p>
+      <div class="grid2">
+        <div class="quad s">
+          <h3>Strength</h3><span class="qtag">favorable</span>
+          <textarea id="sw_s" rows="2" aria-label="Strength &mdash; one internal advantage" placeholder="One real advantage"></textarea>
+        </div>
+        <div class="quad w">
+          <h3>Weakness</h3><span class="qtag">unfavorable</span>
+          <textarea id="sw_w" rows="2" aria-label="Weakness &mdash; one internal shortcoming" placeholder="One honest shortcoming"></textarea>
+        </div>
+      </div>
+      <p class="axis">External &middot; outside their control</p>
+      <div class="grid2">
+        <div class="quad o">
+          <h3>Opportunity</h3><span class="qtag">favorable</span>
+          <textarea id="sw_o" rows="2" aria-label="Opportunity &mdash; one external trend in their favor" placeholder="A trend they could ride"></textarea>
+        </div>
+        <div class="quad t">
+          <h3>Threat</h3><span class="qtag">unfavorable</span>
+          <textarea id="sw_t" rows="2" aria-label="Threat &mdash; one external risk" placeholder="A competitor or trend that could hurt"></textarea>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:18px">
+        <label for="competency">Core competency</label>
+        <p class="hint">What do they do better than anyone else nearby? This is the root of competitive advantage.</p>
+        <textarea id="competency" rows="2" placeholder="They are the only ones in town who&hellip;"></textarea>
+      </div>
+
+      <p class="err" id="e3" role="alert"></p>
+      <div class="nav">
+        <button class="btn ghost" data-back="3">&larr; Back</button>
+        <button class="btn" data-file="3">File section &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ============ 04 FOCUS ============ -->
+    <section class="sec hidden" data-sec="4">
+      <p class="sec-no">Section 04 &middot; Planning, step 2</p>
+      <h2 class="sec-h">Where do we want to go?</h2>
+      <p class="sec-lead">Diversification analysis gives four ways to grow. Pick the one you'd actually recommend, then defend it.</p>
+
+      <p class="axis">Current markets</p>
+      <div class="grid2">
+        <button type="button" class="pick" aria-pressed="false" data-growth="Market penetration">
+          <strong>Market penetration</strong><span>Sell more of the current product to the customers they already have.</span>
+        </button>
+        <button type="button" class="pick" aria-pressed="false" data-growth="Product development">
+          <strong>Product development</strong><span>Sell a new product to the customers they already have.</span>
+        </button>
+      </div>
+      <p class="axis">New markets</p>
+      <div class="grid2">
+        <button type="button" class="pick" aria-pressed="false" data-growth="Market development">
+          <strong>Market development</strong><span>Sell the current product to a new kind of customer.</span>
+        </button>
+        <button type="button" class="pick" aria-pressed="false" data-growth="Diversification">
+          <strong>Diversification</strong><span>New product, new market. The biggest swing and the biggest risk.</span>
+        </button>
+      </div>
+
+      <div class="field" style="margin-top:18px">
+        <label for="growthwhy">Why that one?</label>
+        <textarea id="growthwhy" placeholder="Tie it back to the strength or opportunity you named in Section 03."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="segment">Target market segment</label>
+        <p class="hint">A group of buyers with common needs who'd respond similarly to the same marketing action. Be specific &mdash; "everybody" is not a segment.</p>
+        <textarea id="segment" rows="2" placeholder="e.g. parents of youth sports players, weeknights"></textarea>
+      </div>
+
+      <div class="field">
+        <details class="tut">
+          <summary>How to write a value proposition that isn&rsquo;t generic &mdash; 30 seconds</summary>
+          <div class="tut-body">
+            <p>A value proposition names the benefits you promise one segment, and the <strong>point of difference</strong> that makes you better than what else they could buy. Build it in four parts:</p>
+            <ol class="anat">
+              <li><b>For whom</b> &mdash; the segment from just above, not everyone.</li>
+              <li><b>What you are</b> &mdash; the category you compete in.</li>
+              <li><b>The benefit</b> &mdash; what changes for them.</li>
+              <li><b>Because</b> &mdash; the point of difference that makes the promise believable.</li>
+            </ol>
+            <p class="ex bad"><span class="tag">Weak</span>We offer high-quality products and great service at competitive prices.
+              <span class="why">Every competitor in town could sign their name to this sentence. No segment, no point of difference, nothing to check.</span></p>
+            <p class="ex good"><span class="tag">Strong</span>For remote workers at the new coworking space, Cate Street Bakery is the lunch spot that has your order waiting before you sit down, because we take standing orders by text and no chain downtown does.
+              <span class="why">One segment, one benefit, and a reason a competitor can&rsquo;t copy this week.</span></p>
+            <p class="ex good"><span class="tag">Strong</span>For families new to the county, the food bank is the pantry where you shop the shelves yourself, because we would rather move slowly and let people choose than hand out a box.
+              <span class="why">Works for a nonprofit too &mdash; the benefit just isn&rsquo;t money.</span></p>
+            <p class="tut-note"><strong>The competitor test:</strong> read your sentence and ask whether the business across the street could say the exact same thing. If they could, you have written a description, not a value proposition. Rewrite the <em>because</em>.</p>
+          </div>
+        </details>
+
+        <label for="cvp">Customer value proposition</label>
+        <p class="hint">The cluster of benefits promised to that segment &mdash; and the point of difference that makes it better than the substitutes.</p>
+        <textarea id="cvp" placeholder="For [segment], [company] is the [category] that [benefit], because [point of difference]."></textarea>
+        <p class="egbox" id="cvpEg"></p>
+      </div>
+
+      <p class="err" id="e4" role="alert"></p>
+      <div class="nav">
+        <button class="btn ghost" data-back="4">&larr; Back</button>
+        <button class="btn" data-file="4">File section &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ============ 05 FOUR Ps ============ -->
+    <section class="sec hidden" data-sec="5">
+      <p class="sec-no">Section 05 &middot; Planning, step 3</p>
+      <h2 class="sec-h">The marketing program.</h2>
+      <p class="sec-lead">Four P&rsquo;s, blended into one cohesive program. For each: tag the elements you'd change, then write the single action you'd actually take. Keep every action pointed at the segment from Section 04.</p>
+
+      <div class="pblock">
+        <h3>Product</h3>
+        <p class="pdef">Features, brand name, packaging, service, warranty.</p>
+        <p class="pmap" id="map_product"></p>
+        <div class="chips" id="p_product" role="group" aria-label="Product elements to change">
+          <button type="button" class="chip" aria-pressed="false" data-v="Features">Features</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Brand name">Brand name</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Packaging">Packaging</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Service">Service</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Warranty">Warranty</button>
+        </div>
+        <div class="field" style="margin:11px 0 0">
+          <textarea id="t_product" aria-label="Your one product action" placeholder="The one product action you'd take&hellip;"></textarea>
+        </div>
+      </div>
+
+      <div class="pblock">
+        <h3>Price</h3>
+        <p class="pdef">List price, discounts, allowances, credit terms, payment period.</p>
+        <p class="pmap" id="map_price"></p>
+        <div class="chips" id="p_price" role="group" aria-label="Price elements to change">
+          <button type="button" class="chip" aria-pressed="false" data-v="List price">List price</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Discounts">Discounts</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Allowances">Allowances</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Credit terms">Credit terms</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Payment period">Payment period</button>
+        </div>
+        <div class="field" style="margin:11px 0 0">
+          <textarea id="t_price" aria-label="Your one price action" placeholder="The one price action you'd take&hellip;"></textarea>
+        </div>
+      </div>
+
+      <div class="pblock">
+        <h3>Promotion</h3>
+        <p class="pdef">Advertising, personal selling, public relations, sales promotion, direct marketing.</p>
+        <p class="pmap" id="map_promotion"></p>
+        <div class="chips" id="p_promotion" role="group" aria-label="Promotion elements to change">
+          <button type="button" class="chip" aria-pressed="false" data-v="Advertising">Advertising</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Personal selling">Personal selling</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Public relations">Public relations</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Sales promotion">Sales promotion</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Direct marketing">Direct marketing</button>
+        </div>
+        <div class="field" style="margin:11px 0 0">
+          <textarea id="t_promotion" aria-label="Your one promotion action" placeholder="The one promotion action you'd take&hellip;"></textarea>
+        </div>
+      </div>
+
+      <div class="pblock">
+        <h3>Place</h3>
+        <p class="pdef">Outlets, channels, coverage, transportation, stock level.</p>
+        <p class="pmap" id="map_place"></p>
+        <div class="chips" id="p_place" role="group" aria-label="Place elements to change">
+          <button type="button" class="chip" aria-pressed="false" data-v="Outlets">Outlets</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Channels">Channels</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Coverage">Coverage</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Transportation">Transportation</button>
+          <button type="button" class="chip" aria-pressed="false" data-v="Stock level">Stock level</button>
+        </div>
+        <div class="field" style="margin:11px 0 0">
+          <textarea id="t_place" aria-label="Your one place action" placeholder="The one place action you'd take&hellip;"></textarea>
+        </div>
+      </div>
+
+      <p class="err" id="e5" role="alert"></p>
+      <div class="nav">
+        <button class="btn ghost" data-back="5">&larr; Back</button>
+        <button class="btn" data-file="5">File section &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ============ 06 COHESION CHECK ============ -->
+    <section class="sec hidden" data-sec="6">
+      <p class="sec-no">Section 06 &middot; Cohesion check</p>
+      <h2 class="sec-h">Which P is it?</h2>
+      <p class="sec-lead">Twelve moves your company might make. Sort each one into the right P before you go on. Wrong answers are fine &mdash; you'll see which element it belongs to.</p>
+
+      <div class="game">
+        <p class="g-count" id="gcount">Item 1 of 12</p>
+        <p class="g-item" id="gitem" role="status" aria-live="polite" aria-atomic="true">&nbsp;</p>
+        <div class="g-btns">
+          <button type="button" data-p="Product">Product</button>
+          <button type="button" data-p="Price">Price</button>
+          <button type="button" data-p="Promotion">Promotion</button>
+          <button type="button" data-p="Place">Place</button>
+        </div>
+        <div class="g-fb" id="gfb" role="status" aria-live="polite" aria-atomic="true"></div>
+        <p class="g-score" id="gscore" aria-live="polite">No answers yet</p>
+      </div>
+
+      <p class="err" id="e6" role="alert"></p>
+      <div class="nav">
+        <button class="btn ghost" data-back="6">&larr; Back</button>
+        <button class="btn" data-file="6">File section &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ============ 07 EVALUATION ============ -->
+    <section class="sec hidden" data-sec="7">
+      <p class="sec-no">Section 07 &middot; Evaluation phase</p>
+      <h2 class="sec-h">What if the plan misses?</h2>
+      <p class="sec-lead">The evaluation phase compares results to plans and acts on the gap. Deviations run both directions &mdash; and a positive one you fail to exploit is still a miss.</p>
+
+      <div class="field">
+        <label for="dev_neg">Negative deviation &mdash; the correction</label>
+        <p class="hint">Six months in, the metric from Section 02 is well short of the goal. What's your first corrective move?</p>
+        <textarea id="dev_neg" placeholder="If results come in under plan, we would&hellip;"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="dev_pos">Positive deviation &mdash; the exploit</label>
+        <p class="hint">Now the opposite: it's running far ahead of plan. How would you press the advantage instead of coasting?</p>
+        <textarea id="dev_pos" placeholder="If results beat plan, we would&hellip;"></textarea>
+      </div>
+
+      <p class="err" id="e7" role="alert"></p>
+      <div class="nav">
+        <button class="btn ghost" data-back="7">&larr; Back</button>
+        <button class="btn" data-file="7">Compile brief &rarr;</button>
+      </div>
+    </section>
+
+    <!-- ============ 08 BRIEF ============ -->
+    <section class="sec hidden" data-sec="8">
+      <p class="sec-no">Brief complete</p>
+      <h2 class="sec-h" id="doneTitle">Your brief is ready.</h2>
+
+      <div class="save-warn">
+        <b>SAVE YOUR IMAGES NOW.</b><br>
+        This page keeps no record of your work. Save each image below, then open them to confirm
+        they are really there before you close this tab.<br><br>
+        On a computer they land in your <strong>Downloads</strong> folder. On an iPhone or iPad they go to
+        the <strong>Files</strong> app &mdash; or press and hold an image and choose
+        <strong>Save to Photos</strong> instead.<br><br>
+        <strong>On a school Chromebook:</strong> open the Files app and move your images into
+        <strong>Google Drive</strong>. Anything left in Downloads can be erased when you sign out.
+      </div>
+      <p class="name-line" id="savedNote" role="status" aria-live="polite"></p>
+
+      <section class="assign" aria-labelledby="assign-h">
+        <h3 id="assign-h">What to do next</h3>
+        <ol class="steps">
+          <li><strong>Save the images below.</strong> The full brief is what you turn in, the four P&rsquo;s card is what you post, and the badge is yours to keep.</li>
+          <li><strong>Post the four P&rsquo;s card to the discussion board</strong>, with one sentence naming the company and the town so classmates know what they are looking at.</li>
+          <li><strong>Reply to two classmates.</strong> Answer all four questions printed on their card. Quote the exact wording you are reacting to.</li>
+        </ol>
+        <p class="assign-rule">A reply that says &ldquo;great job&rdquo; or &ldquo;I agree&rdquo; is not a critique. Name the action you mean, say what is working or not working about it, and give the change you would make.</p>
+      </section>
+
+      <div class="out">
+        <div class="out-head">
+          <div>
+            <h3>Full strategy brief</h3>
+            <p>Every section on one page. This is the one you turn in.</p>
+          </div>
+          <button class="btn" id="saveBrief" aria-label="Save the full strategy brief as an image">Save as image</button>
+        </div>
+        <div class="preview">
+          <canvas id="cert" aria-label="Image of your completed brief. The same content is in the text version below."></canvas>
+        </div>
+        <details class="alt">
+          <summary>Text version &mdash; for screen readers, or to paste into the LMS</summary>
+          <div class="alt-body">
+            <button class="btn ghost" id="copyBrief">Copy text</button>
+            <pre id="certText"></pre>
+          </div>
+        </details>
+      </div>
+
+      <div class="out">
+        <div class="out-head">
+          <div>
+            <h3>Four P&rsquo;s infographic</h3>
+            <p>Your marketing program as a single card, with the four critique questions printed on it. This is the one you post.</p>
+          </div>
+          <button class="btn" id="saveInfo" aria-label="Save the four P’s infographic as an image">Save as image</button>
+        </div>
+        <div class="preview">
+          <canvas id="info" aria-label="Image of your four P&rsquo;s card. The same content is in the text version below."></canvas>
+        </div>
+        <details class="alt">
+          <summary>Text version &mdash; for screen readers, or to paste into the LMS</summary>
+          <div class="alt-body">
+            <button class="btn ghost" id="copyInfo">Copy text</button>
+            <pre id="infoText"></pre>
+          </div>
+        </details>
+      </div>
+
+      <div class="out">
+        <div class="out-head">
+          <div>
+            <h3>Completion badge</h3>
+            <p>Proud of your work? You should be. &#128522; Here is a badge with your name on it &mdash; yours to keep, nothing to turn in.</p>
+          </div>
+          <button class="btn" id="saveBadge" aria-label="Save your completion badge as an image">Save as image</button>
+        </div>
+        <div class="preview preview-badge">
+          <canvas id="badge" aria-label="A completion badge with your name, your company, and today's date."></canvas>
+        </div>
+      </div>
+
+      <div class="nav">
+        <button class="btn ghost" data-back="8">&larr; Back</button>
+        <button class="btn ghost" id="restart">Start over</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Marketing: The Core &middot; Chapter 2 &middot; Developing Successful Organizational and Marketing Strategies<br>
+    Runs entirely in your browser. No accounts, no server, no saved data.
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var SECTIONS = ["Intake","Foundation","Direction","Situation","Focus","Four P\u2019s","Check","Evaluation","Brief"];
+  var current = 0, maxReached = 0, dirty = false, exported = false;
+  var state = { growth:"", score:0, total:0 };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var qs = function(s,r){ return (r||document).querySelector(s); };
+  var qsa = function(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  var val = function(id){ var el=$(id); return el ? el.value.trim() : ""; };
+
+  /* ---------- progress rail ---------- */
+  function buildRail(){
+    var ol = $("rail");
+    ol.innerHTML = "";
+    SECTIONS.forEach(function(name, i){
+      var li = document.createElement("li");
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = (i < 8 ? ("0" + i + " ") : "") + name.toUpperCase();
+      b.disabled = i > maxReached;
+      if (i < current) b.className = "done";
+      if (i === current) { b.className = "here"; b.setAttribute("aria-current","step"); }
+      b.addEventListener("click", function(){ if (i <= maxReached) go(i); });
+      li.appendChild(b);
+      ol.appendChild(li);
+    });
+  }
+
+  function go(n){
+    current = n;
+    if (n > maxReached) maxReached = n;
+    qsa(".sec").forEach(function(s){
+      s.classList.toggle("hidden", Number(s.getAttribute("data-sec")) !== n);
+    });
+    buildRail();
+    var slot = $("stampSlot");
+    slot.innerHTML = "";
+    if (n > 0 && n < 8) {
+      var st = document.createElement("div");
+      st.className = "stamp anim";
+      st.textContent = "FILED " + (n < 10 ? "0" : "") + (n - 1);
+      slot.appendChild(st);
+    }
+    if (n === 2) updateGoalEg();
+    if (n === 4) updateCvpEg();
+    if (n === 5) applyArch();
+    if (n === 6) buildGame();
+    if (n === 8) { drawCertificate(); drawInfographic(); drawBadge();
+      $("certText").textContent = briefText();
+      $("infoText").textContent = infoText(); }
+    window.scrollTo(0, 0);
+    var h = qs('.sec[data-sec="' + n + '"] .sec-h');
+    if (h) { h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+  }
+
+  /* ---------- chips ---------- */
+  qsa(".chips").forEach(function(group){
+    var single = group.getAttribute("data-single") === "1";
+    var max = Number(group.getAttribute("data-max") || 0);
+    group.addEventListener("click", function(e){
+      var b = e.target.closest(".chip");
+      if (!b) return;
+      var on = b.getAttribute("aria-pressed") === "true";
+      if (single) {
+        qsa(".chip", group).forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+        b.setAttribute("aria-pressed", on ? "false" : "true");
+      } else {
+        var note = $(group.id + "-note");
+        if (!on && max) {
+          var count = qsa('.chip[aria-pressed="true"]', group).length;
+          if (count >= max) {
+            if (note) note.textContent = "That's " + max + " already \u2014 unpick one to swap it out.";
+            return;
+          }
+        }
+        if (note) note.textContent = "";
+        b.setAttribute("aria-pressed", on ? "false" : "true");
+      }
+      dirty = true;
+    });
+  });
+
+  function chipsOf(id){
+    return qsa('#' + id + ' .chip[aria-pressed="true"]').map(function(c){ return c.getAttribute("data-v"); });
+  }
+
+  /* ---------- growth quadrant ---------- */
+  qsa("[data-growth]").forEach(function(b){
+    b.addEventListener("click", function(){
+      qsa("[data-growth]").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      state.growth = b.getAttribute("data-growth");
+      dirty = true;
+    });
+  });
+
+  function esc(t){
+    return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+                    .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  var MUTED = ' <span style="color:var(--muted)">';
+
+  /* ---------- worked example, matched to the chosen goal type ---------- */
+  var GOAL_EGS = {
+    "Profit": "Raise {C}\u2019s monthly net profit from about $4,200 to $5,500 by December 2027.",
+    "Sales (dollars or units)": "Grow {C}\u2019s Saturday traffic from roughly 180 to 240 customers a week by June 2027.",
+    "Market share": "Lift {C}\u2019s share of local spending in its category from an estimated 12% to 15% by December 2027.",
+    "Quality": "Cut wrong or incomplete orders at {C} from about 6 per 100 to fewer than 2 per 100 by March 2027.",
+    "Customer satisfaction": "Raise {C}\u2019s average Google rating from 4.1 to 4.5 by December 2027.",
+    "Employee welfare": "Bring {C}\u2019s annual staff turnover down from roughly 45% to 25% by December 2027.",
+    "Social responsibility": "Divert 60% of {C}\u2019s packaging waste from the landfill by June 2027, up from about 10% today.",
+    "Efficiency": "Lower {C}\u2019s cost to serve one customer from an estimated $8.40 to $6.00 by September 2027."
+  };
+  function updateGoalEg(){
+    var t = val("goaltype"), box = $("goalEg");
+    if (!t || !GOAL_EGS[t]) { box.innerHTML = ""; return; }
+    var co = val("company") || "the company";
+    box.innerHTML = "<b>Example \u2014 " + esc(t) + "</b>" +
+      esc(GOAL_EGS[t].replace("{C}", co)) +
+      MUTED + "Yours will use different numbers; copy the shape, not the words.</span>";
+  }
+  $("goaltype").addEventListener("change", updateGoalEg);
+
+  function updateCvpEg(){
+    var seg = val("segment"), co = val("company") || "your company", box = $("cvpEg");
+    if (!seg) { box.innerHTML = ""; return; }
+    box.innerHTML = "<b>Your sentence, started for you</b>For <strong>" + esc(seg) +
+      "</strong>, <strong>" + esc(co) + "</strong> is the &#95;&#95;&#95;&#95; that &#95;&#95;&#95;&#95;, because &#95;&#95;&#95;&#95;." +
+      MUTED + "Fill the three blanks in the box above, in your own words.</span>";
+  }
+  $("segment").addEventListener("input", updateCvpEg);
+
+  /* ---------- word counter ---------- */
+  var mission = $("mission");
+  mission.addEventListener("input", function(){
+    var w = mission.value.trim() ? mission.value.trim().split(/\s+/).length : 0;
+    var el = $("mwc");
+    el.textContent = w + (w === 1 ? " word" : " words") + (w > 25 ? " \u2014 tighten it" : "");
+    el.classList.toggle("over", w > 25);
+  });
+
+  document.addEventListener("input", function(){ dirty = true; });
+
+  /* ---------- industry archetypes ----------
+     Every gloss below walks the Figure 2-8 elements in the same order as the
+     canonical list above it, so a student can map "warranty" onto their own
+     business instead of wondering why a coffee shop needs one. */
+  var ARCH = {
+    goods: {
+      map: {
+        product:"Here: the goods on the shelf, your store name, how it\u2019s boxed or bagged, help finding the right item, and your return or guarantee policy.",
+        price:"Here: the shelf price, sales and coupons, trade-in or damaged-goods allowances, layaway or a house account, and how long customers get to pay.",
+        promotion:"Here: local ads, a salesperson working the floor, sponsorships and press, coupons and in-store demos, and mail or email straight to customers.",
+        place:"Here: the storefront itself, whether you also sell online, how far you deliver, how goods get to you, and how much you keep in stock."
+      },
+      bank: [
+        ["prints a 90-day guarantee on everything it sells.","Product","warranty"],
+        ["trademarks a new name for its house brand.","Product","brand name"],
+        ["switches its bestseller to resealable packaging.","Product","packaging"],
+        ["raises its shelf price $1.50 after a supplier increase.","Price","list price"],
+        ["lets customers put an item on layaway.","Price","credit terms"],
+        ["knocks 10% off for customers who pay cash.","Price","discounts"],
+        ["sponsors the high school football program.","Promotion","public relations"],
+        ["starts a weekly email with a coupon in it.","Promotion","direct marketing"],
+        ["hires a rep to call on nearby businesses.","Promotion","personal selling"],
+        ["opens a second location on the north side of town.","Place","outlets"],
+        ["keeps two weeks of inventory instead of three days.","Place","stock level"],
+        ["switches to a carrier that reaches three counties.","Place","coverage"]
+      ]
+    },
+    food: {
+      map: {
+        product:"Here: what\u2019s on the menu, the name on the cup, cups and to-go boxes, table or counter service, and a remake-it-free promise when an order is wrong \u2014 that promise is the warranty.",
+        price:"Here: menu prices, happy-hour or early-bird deals, comping a bad order, letting regulars run a tab, and when the tab comes due.",
+        promotion:"Here: local ads and social posts, staff suggesting the special, sponsorships and press, samples and punch cards, and texts or emails to regulars.",
+        place:"Here: the dining room, a drive-through or walk-up window, delivery apps, how far you\u2019ll deliver, and how much you hold before it spoils."
+      },
+      bank: [
+        ["promises to remake any order you don\u2019t love, free.","Product","warranty"],
+        ["names its house blend and puts it on the cups.","Product","brand name"],
+        ["moves to compostable cups and lids.","Product","packaging"],
+        ["drops the price of a large drip coffee by fifty cents.","Price","list price"],
+        ["lets regulars run a tab and settle on Fridays.","Price","credit terms"],
+        ["takes a dollar off every drink before 8 a.m.","Price","discounts"],
+        ["sponsors the little league team.","Promotion","public relations"],
+        ["texts a free-pastry code to its regulars.","Promotion","direct marketing"],
+        ["sends the owner to pitch catering to nearby offices.","Promotion","personal selling"],
+        ["opens a walk-up window on the side of the building.","Place","outlets"],
+        ["starts delivering to three office parks across town.","Place","coverage"],
+        ["keeps a week of beans on hand instead of two days.","Place","stock level"]
+      ]
+    },
+    service: {
+      map: {
+        product:"Here: the services you offer, your business name, whatever clients take home, how the appointment itself feels, and your promise to redo the work \u2014 that promise is the warranty.",
+        price:"Here: your rate card, package or prepay discounts, an adjustment when a job runs long, deposits, and payment plans.",
+        promotion:"Here: local ads, the owner calling on clients, sponsorships and reviews, intro offers, and reminder cards or texts.",
+        place:"Here: your shop or office, whether you travel to the client, how far you\u2019ll drive, how you schedule, and parts or supplies kept on hand."
+      },
+      bank: [
+        ["guarantees its work for a year and redoes it free.","Product","warranty"],
+        ["registers a name for its signature package.","Product","brand name"],
+        ["redesigns the folder clients take home.","Product","packaging"],
+        ["raises its standard hourly rate by ten dollars.","Price","list price"],
+        ["bills half up front and half on completion.","Price","credit terms"],
+        ["gives 10% off to clients who prepay for six visits.","Price","discounts"],
+        ["sponsors the county fair.","Promotion","public relations"],
+        ["mails a reminder card when a client is due.","Promotion","direct marketing"],
+        ["sends the owner to call on nearby businesses.","Promotion","personal selling"],
+        ["opens a second location across town.","Place","outlets"],
+        ["starts taking appointments in two neighboring counties.","Place","coverage"],
+        ["keeps common parts on hand instead of ordering each time.","Place","stock level"]
+      ]
+    },
+    cause: {
+      map: {
+        product:"Here: the programs you run, your organization\u2019s name, whatever participants take home, how they\u2019re treated at intake, and what you promise to deliver \u2014 that promise stands in for the warranty.",
+        price:"Here: fees or suggested donations, a sliding scale, waivers for those who can\u2019t pay, installment plans, and what you offer free.",
+        promotion:"Here: awareness campaigns, staff speaking to groups, press and partnerships, events, and newsletters or appeal letters.",
+        place:"Here: your site, mobile or pop-up locations, the communities you reach, getting participants there, and supplies on hand."
+      },
+      bank: [
+        ["promises every visitor a follow-up call within two days.","Product","warranty"],
+        ["adopts one name and logo across all its programs.","Product","brand name"],
+        ["redesigns the intake folder families take home.","Product","packaging"],
+        ["sets a sliding-scale fee for its after-school program.","Price","list price"],
+        ["lets families pay a program fee in monthly installments.","Price","credit terms"],
+        ["waives the fee for households below a set income.","Price","discounts"],
+        ["gets the mayor to speak at its open house.","Promotion","public relations"],
+        ["mails a newsletter with a donation envelope.","Promotion","direct marketing"],
+        ["sends a staff member to present at local churches and clubs.","Promotion","personal selling"],
+        ["opens a second site at the community center.","Place","outlets"],
+        ["adds a route to two rural communities.","Place","coverage"],
+        ["keeps a month of supplies on hand instead of a week.","Place","stock level"]
+      ]
+    }
+  };
+
+  function archOf(){
+    var sel = $("industry"), o = sel.options[sel.selectedIndex];
+    var a = o && o.getAttribute("data-arch");
+    return (a && ARCH[a]) ? a : "goods";
+  }
+  function industryLabel(){
+    var sel = $("industry");
+    return sel.value === "__other" ? val("industryOther") : sel.value;
+  }
+  function applyArch(){
+    var m = ARCH[archOf()].map;
+    ["product","price","promotion","place"].forEach(function(k){
+      $("map_" + k).textContent = m[k];
+    });
+  }
+  $("industry").addEventListener("change", function(){
+    var other = $("industry").value === "__other";
+    $("industryOtherWrap").classList.toggle("hidden", !other);
+    if (other) $("industryOther").focus();
+  });
+
+  /* ---------- cohesion check ---------- */
+  var deck = [], gi = 0, deckArch = "";
+
+  function buildGame(){
+    var a = archOf();
+    if (deck.length && deckArch === a) return;   // rebuild only if the industry changed
+    var replaced = deck.length > 0;   // they had already started an earlier set
+    deckArch = a;
+    deck = ARCH[a].bank.slice();
+    for (var i = deck.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = deck[i]; deck[i] = deck[j]; deck[j] = t;
+    }
+    gi = 0; state.score = 0; state.total = 0;
+    $("gfb").innerHTML = replaced
+      ? "You changed the industry, so these twelve moves changed with it. Sort the new set."
+      : "";
+    $("gscore").textContent = "No answers yet";
+    showItem();
+  }
+
+  function showItem(){
+    var co = val("company") || "The company";
+    if (gi >= deck.length) {
+      $("gcount").textContent = "All 12 sorted";
+      $("gitem").textContent = "Done \u2014 file the section to continue.";
+      qsa(".g-btns button").forEach(function(b){ b.disabled = true; });
+      return;
+    }
+    $("gcount").textContent = "Item " + (gi + 1) + " of " + deck.length;
+    $("gitem").textContent = co + " " + deck[gi][0];
+    qsa(".g-btns button").forEach(function(b){ b.disabled = false; });
+  }
+
+  qsa(".g-btns button").forEach(function(b){
+    b.addEventListener("click", function(){
+      if (gi >= deck.length) return;
+      var right = deck[gi][1], elem = deck[gi][2], picked = b.getAttribute("data-p");
+      state.total++;
+      var fb = $("gfb");
+      if (picked === right) {
+        state.score++;
+        fb.innerHTML = '<span class="ok">Correct</span> &mdash; that\u2019s <strong>' + right + '</strong>, the <em>' + elem + '</em> element.';
+      } else {
+        fb.innerHTML = '<span class="no">Not quite</span> &mdash; that one is <strong>' + right + '</strong>, the <em>' + elem + '</em> element. You picked ' + picked + '.';
+      }
+      $("gscore").textContent = "Score " + state.score + " / " + state.total;
+      gi++;
+      showItem();
+      dirty = true;
+    });
+  });
+
+  /* ---------- validation + filing ---------- */
+  var RULES = {
+    0: function(){
+      var miss = [];
+      if (!val("analyst")) miss.push("your name");
+      if (!val("company")) miss.push("the company name");
+      if (!val("town")) miss.push("the city or town");
+      if (!val("industry")) miss.push("the industry");
+      else if ($("industry").value === "__other" && !val("industryOther")) miss.push("a description of the industry");
+      if (!chipsOf("orgtype").length) miss.push("the kind of organization");
+      return miss.length ? "Still needed: " + miss.join(", ") + "." : "";
+    },
+    1: function(){
+      if (!chipsOf("values").length) return "Choose at least one core value.";
+      if (val("mission").split(/\s+/).filter(Boolean).length < 5) return "Write a mission statement of at least five words.";
+      if (!val("culture")) return "Describe the culture in three words.";
+      return "";
+    },
+    2: function(){
+      if (!val("business")) return "Name the business they are really in.";
+      if (!val("goaltype")) return "Choose a goal type.";
+      if (!val("metric")) return "Choose a dashboard metric.";
+      if (!val("goal")) return "State the goal with a number and a date.";
+      return "";
+    },
+    3: function(){
+      if (!val("sw_s") || !val("sw_w") || !val("sw_o") || !val("sw_t")) return "Fill all four SWOT cells \u2014 one line each.";
+      if (!val("competency")) return "Name the core competency.";
+      return "";
+    },
+    4: function(){
+      if (!state.growth) return "Pick one growth strategy.";
+      if (!val("growthwhy")) return "Explain why you chose that strategy.";
+      if (!val("segment")) return "Name a specific target segment.";
+      if (!val("cvp")) return "Write the customer value proposition.";
+      return "";
+    },
+    5: function(){
+      var need = [];
+      ["product","price","promotion","place"].forEach(function(p){
+        if (!val("t_" + p)) need.push(p.charAt(0).toUpperCase() + p.slice(1));
+      });
+      return need.length ? "Write one action for: " + need.join(", ") + "." : "";
+    },
+    6: function(){ return gi >= deck.length ? "" : "Sort all twelve items first \u2014 " + (deck.length - gi) + " to go."; },
+    7: function(){
+      if (!val("dev_neg")) return "Describe your correction for a negative deviation.";
+      if (!val("dev_pos")) return "Describe how you'd exploit a positive deviation.";
+      return "";
+    }
+  };
+
+  qsa("[data-file]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var n = Number(b.getAttribute("data-file"));
+      var msg = RULES[n]();
+      $("e" + n).textContent = msg;
+      if (msg) { $("e" + n).scrollIntoView({block:"center", behavior:"smooth"}); return; }
+      go(n + 1);
+    });
+  });
+  qsa("[data-back]").forEach(function(b){
+    b.addEventListener("click", function(){ go(Number(b.getAttribute("data-back")) - 1); });
+  });
+
+  // Read straight from the controls, never from a stale copy, so revising a
+  // section through the rail is always reflected in the saved images.
+  function orgType(){ return chipsOf("orgtype")[0] || ""; }
+  function coreValues(){ return chipsOf("values"); }
+  function pTags(p){ return chipsOf("p_" + p); }
+
+  /* ---------- certificate canvas ---------- */
+  var C = { paper:"#FDFDFB", ink:"#1C2B33", rule:"#B9C6CC", stamp:"#A5342A", muted:"#62747E", ledger:"#2E5F7E", canary:"#F5DE8C" };
+  var W = 1000, PAD = 62, SCALE = 2;
+  // iOS Safari refuses to paint a canvas past roughly 16.7 megapixels and gives
+  // no error when it fails, so step the resolution down for very long briefs.
+  var MAX_PX = 8000000;
+  function fitScale(w, h){
+    return Math.max(1, Math.min(SCALE, Math.sqrt(MAX_PX / (w * h))));
+  }
+  var MONO = 'ui-monospace, Menlo, Consolas, monospace';
+  var SERIF = 'Georgia, "Times New Roman", serif';
+  var SANS = '-apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+
+  var MC = document.createElement("canvas").getContext("2d");
+  function wrapAt(font, text, maxW){ MC.font = font; return wrap(MC, text, maxW); }
+  function textW(font, text){ MC.font = font; return MC.measureText(text).width; }
+
+  function wrap(ctx, text, maxW){
+    var words = String(text).split(/\s+/), lines = [], line = "";
+    function breakLong(w){            // a pasted URL or run-on must not run off the page
+      var cur = "";
+      for (var i = 0; i < w.length; i++) {
+        if (cur && ctx.measureText(cur + w[i]).width > maxW) { lines.push(cur); cur = w[i]; }
+        else cur += w[i];
+      }
+      return cur;
+    }
+    for (var i = 0; i < words.length; i++) {
+      if (ctx.measureText(words[i]).width > maxW) {
+        if (line) { lines.push(line); line = ""; }
+        line = breakLong(words[i]);
+        continue;
+      }
+      var test = line ? line + " " + words[i] : words[i];
+      if (ctx.measureText(test).width > maxW && line) { lines.push(line); line = words[i]; }
+      else line = test;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function buildBlocks(){
+    var d = new Date();
+    var date = d.toLocaleDateString(undefined, {year:"numeric", month:"long", day:"numeric"});
+    var b = [];
+    b.push({t:"eyebrow", v:"FORM 2-4P \u00B7 MARKETING: THE CORE \u00B7 CHAPTER 2"});
+    b.push({t:"title", v:"Organizational and Marketing Strategies"});
+    b.push({t:"subtitle", v:"A Local Company Analysis"});
+    b.push({t:"company", v:val("company")});
+    b.push({t:"meta", v:val("town") + "  \u00B7  " + orgType() + "  \u00B7  " + industryLabel()});
+    b.push({t:"byline", v:"Prepared by " + val("analyst") + "  \u00B7  " + date});
+    b.push({t:"rule"});
+
+    b.push({t:"head", v:"01  ORGANIZATIONAL FOUNDATION"});
+    b.push({t:"pair", k:"Core values", v:coreValues().join(" \u00B7 ")});
+    b.push({t:"pair", k:"Mission", v:val("mission")});
+    b.push({t:"pair", k:"Culture", v:val("culture")});
+
+    b.push({t:"head", v:"02  ORGANIZATIONAL DIRECTION"});
+    b.push({t:"pair", k:"Business we're really in", v:val("business")});
+    b.push({t:"pair", k:"Recommended goal (" + val("goaltype") + ")", v:val("goal")});
+    b.push({t:"pair", k:"Dashboard metric", v:val("metric")});
+
+    b.push({t:"head", v:"03  SITUATION ANALYSIS (SWOT)"});
+    b.push({t:"pair", k:"Strength", v:val("sw_s")});
+    b.push({t:"pair", k:"Weakness", v:val("sw_w")});
+    b.push({t:"pair", k:"Opportunity", v:val("sw_o")});
+    b.push({t:"pair", k:"Threat", v:val("sw_t")});
+    b.push({t:"pair", k:"Core competency", v:val("competency")});
+
+    b.push({t:"head", v:"04  MARKET-PRODUCT FOCUS"});
+    b.push({t:"pair", k:"Growth strategy", v:state.growth});
+    b.push({t:"pair", k:"Rationale", v:val("growthwhy")});
+    b.push({t:"pair", k:"Target segment", v:val("segment")});
+    b.push({t:"pair", k:"Value proposition", v:val("cvp")});
+
+    b.push({t:"head", v:"05  MARKETING PROGRAM \u2014 THE FOUR P\u2019S"});
+    ["product","price","promotion","place"].forEach(function(p){
+      var tags = pTags(p).join(", ");
+      var label = p.charAt(0).toUpperCase() + p.slice(1);
+      b.push({t:"pair", k:label + (tags ? " [" + tags + "]" : ""), v:val("t_" + p)});
+    });
+
+    b.push({t:"head", v:"06  COHESION CHECK"});
+    b.push({t:"pair", k:"Four P\u2019s sorting", v:state.score + " of " + state.total + " correct"});
+
+    b.push({t:"head", v:"07  EVALUATION PHASE"});
+    b.push({t:"pair", k:"If under plan", v:val("dev_neg")});
+    b.push({t:"pair", k:"If over plan", v:val("dev_pos")});
+
+    b.push({t:"rule"});
+    b.push({t:"foot", v:"Filed " + date + " \u00B7 Developing Successful Organizational and Marketing Strategies"});
+    return b;
+  }
+
+  function layout(ctx, blocks){
+    var y = PAD, innerW = W - PAD * 2, items = [];
+    var LK = 168, LV = innerW - LK - 14;
+    blocks.forEach(function(bl){
+      if (bl.t === "eyebrow") {
+        ctx.font = '600 12px ' + MONO; items.push({y:y+12, x:PAD, text:bl.v, font:'600 12px ' + MONO, color:C.muted, sp:2.2}); y += 30;
+      } else if (bl.t === "title") {
+        wrapAt('400 40px ' + SERIF, bl.v, innerW - 210).forEach(function(l){
+          items.push({y:y+33, x:PAD, text:l, font:'400 40px ' + SERIF, color:C.ink}); y += 48;
+        });
+        y += 8;
+      } else if (bl.t === "subtitle") {
+        wrapAt('italic 400 21px ' + SERIF, bl.v, innerW - 210).forEach(function(l){
+          items.push({y:y+17, x:PAD, text:l, font:'italic 400 21px ' + SERIF, color:C.ledger}); y += 27;
+        });
+        y += 10;
+      } else if (bl.t === "company") {
+        ctx.font = '700 30px ' + SERIF;
+        wrap(ctx, bl.v, innerW).forEach(function(l){ items.push({y:y+26, x:PAD, text:l, font:'700 30px ' + SERIF, color:C.ledger}); y += 38; });
+        y += 2;
+      } else if (bl.t === "meta" || bl.t === "byline") {
+        ctx.font = '400 14px ' + MONO;
+        wrap(ctx, bl.v, innerW).forEach(function(l){ items.push({y:y+14, x:PAD, text:l, font:'400 14px ' + MONO, color:C.muted}); y += 22; });
+      } else if (bl.t === "rule") {
+        y += 14; items.push({rule:true, y:y, x:PAD, w:innerW}); y += 24;
+      } else if (bl.t === "head") {
+        y += 20;
+        items.push({band:true, y:y - 6, x:PAD, w:innerW, h:30});
+        items.push({y:y+15, x:PAD+10, text:bl.v, font:'700 13px ' + MONO, color:C.ink, sp:1.8});
+        y += 40;
+      } else if (bl.t === "pair") {
+        var startY = y;
+        ctx.font = '400 12.5px ' + MONO;
+        var kl = wrap(ctx, bl.k, LK);
+        ctx.font = '400 16px ' + SANS;
+        var vl = wrap(ctx, bl.v || "\u2014", LV);
+        kl.forEach(function(l, i){ items.push({y:startY + 13 + i*17, x:PAD, text:l, font:'400 12.5px ' + MONO, color:C.muted}); });
+        vl.forEach(function(l, i){ items.push({y:startY + 14 + i*23, x:PAD + LK + 14, text:l, font:'400 16px ' + SANS, color:C.ink}); });
+        y = startY + Math.max(kl.length * 17, vl.length * 23) + 16;
+      } else if (bl.t === "foot") {
+        y += 6;
+        items.push({y:y+12, x:PAD, text:bl.v, font:'400 12px ' + MONO, color:C.muted, sp:.8}); y += 22;
+      }
+    });
+    return {items:items, height:y + PAD};
+  }
+
+  function drawText(ctx, it){
+    ctx.font = it.font;
+    ctx.fillStyle = it.color;
+    if (it.sp) {
+      var x = it.x;
+      for (var i = 0; i < it.text.length; i++) {
+        ctx.fillText(it.text[i], x, it.y);
+        x += ctx.measureText(it.text[i]).width + it.sp;
+      }
+    } else {
+      ctx.fillText(it.text, it.x, it.y);
+    }
+  }
+
+  function drawCertificate(){
+    var cv = $("cert"), ctx = cv.getContext("2d");
+    var blocks = buildBlocks();
+    // measuring pass
+    cv.width = W; cv.height = 10;
+    var L = layout(ctx, blocks);
+    var H = Math.max(L.height, 700);
+
+    var sc = fitScale(W, H);
+    cv.width = Math.round(W * sc); cv.height = Math.round(H * sc);
+    cv.style.maxWidth = W + "px";
+    ctx = cv.getContext("2d");
+    ctx.scale(sc, sc);
+    ctx.textBaseline = "alphabetic";
+
+    ctx.fillStyle = C.paper; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = C.ink; ctx.fillRect(0, 0, W, 9);
+    ctx.strokeStyle = C.rule; ctx.lineWidth = 1;
+    ctx.strokeRect(.5, .5, W - 1, H - 1);
+
+    L.items.forEach(function(it){
+      if (it.rule) {
+        ctx.strokeStyle = C.rule; ctx.beginPath();
+        ctx.moveTo(it.x, it.y + .5); ctx.lineTo(it.x + it.w, it.y + .5); ctx.stroke();
+      } else if (it.band) {
+        ctx.fillStyle = C.canary; ctx.fillRect(it.x, it.y, it.w, it.h);
+      } else {
+        drawText(ctx, it);
+      }
+    });
+
+    // rubber stamp, top right
+    ctx.save();
+    ctx.translate(W - 150, 108);
+    ctx.rotate(-9 * Math.PI / 180);
+    ctx.strokeStyle = C.stamp; ctx.lineWidth = 3;
+    ctx.strokeRect(-86, -34, 172, 68);
+    ctx.strokeRect(-79, -27, 158, 54);
+    ctx.fillStyle = C.stamp;
+    ctx.textAlign = "center";
+    ctx.font = '700 27px ' + MONO;
+    ctx.fillText("FILED", 0, 2);
+    ctx.font = '700 11px ' + MONO;
+    ctx.fillText("BRIEF COMPLETE", 0, 19);
+    ctx.restore();
+
+    $("doneTitle").textContent = "Brief filed on " + (val("company") || "your company") + ".";
+  }
+
+  /* ---------- four P's infographic ---------- */
+  var PS_META = [
+    ["product","Product","Features \u00B7 brand name \u00B7 packaging \u00B7 service \u00B7 warranty"],
+    ["price","Price","List price \u00B7 discounts \u00B7 allowances \u00B7 credit terms \u00B7 payment period"],
+    ["promotion","Promotion","Advertising \u00B7 personal selling \u00B7 public relations \u00B7 sales promotion \u00B7 direct marketing"],
+    ["place","Place","Outlets \u00B7 channels \u00B7 coverage \u00B7 transportation \u00B7 stock level"]
+  ];
+  var CRITIQUE = [
+    "Which single action fits the target segment least well? Rewrite it so that it does.",
+    "The value proposition promises a specific benefit. Which P actually delivers it, and which P is silent on it?",
+    "Which action could a competitor copy within a month, and which would be genuinely hard to copy? If all four are easy, say so.",
+    "If the budget were cut in half, which action would you drop first \u2014 and what would the company lose by dropping it?"
+  ];
+
+  var F_EYE = '600 12px ' + MONO,
+      F_CO  = '700 42px ' + SERIF,
+      F_MET = '400 14px ' + MONO,
+      F_LAB = '700 11px ' + MONO,
+      F_VAL = '400 17px ' + SANS,
+      F_CVP = '400 18px ' + SERIF,
+      F_PN  = '700 27px ' + SERIF,
+      F_PD  = '400 11.5px ' + MONO,
+      F_TAG = '700 11px ' + MONO,
+      F_ACT = '400 15.5px ' + SANS,
+      F_CQ  = '400 14.5px ' + SANS,
+      F_FT  = '400 12px ' + MONO;
+
+  function layoutChips(tags, maxW, x, y){
+    var rows = 1, cx = x, out = [];
+    for (var i = 0; i < tags.length; i++) {
+      var w = textW(F_TAG, tags[i]) + 16;
+      if (cx + w > x + maxW && cx > x) { cx = x; y += 25; rows++; }
+      out.push({chip:true, x:cx, y:y, w:w, h:21, text:tags[i]});
+      cx += w + 6;
+    }
+    return {ops:out, rows:rows};
+  }
+
+  function quadHeight(key, tags, action, innerW){
+    var h = 18 + 30;
+    h += wrapAt(F_PD, PS_META.filter(function(m){return m[0]===key;})[0][2], innerW).length * 15 + 17;
+    if (tags.length) h += layoutChips(tags, innerW, 0, 0).rows * 25 + 5;
+    h += wrapAt(F_ACT, action, innerW).length * 22 + 18;
+    return h;
+  }
+
+  function drawInfographic(){
+    var IW = 1000, IP = 54, inner = IW - IP * 2;
+    var ops = [], y = IP;
+    var d = new Date();
+    var date = d.toLocaleDateString(undefined, {year:"numeric", month:"long", day:"numeric"});
+
+    ops.push({y:y+12, x:IP, text:"THE FOUR P\u2019S OF MARKETING \u00B7 MARKETING: THE CORE \u00B7 CHAPTER 2", font:F_EYE, color:C.muted, sp:2.2});
+    y += 32;
+    wrapAt(F_CO, val("company"), inner).forEach(function(l){
+      ops.push({y:y+36, x:IP, text:l, font:F_CO, color:C.ink}); y += 50;
+    });
+    wrapAt(F_MET, val("town") + "  \u00B7  " + orgType() + "  \u00B7  " + industryLabel(), inner).forEach(function(l){
+      ops.push({y:y+14, x:IP, text:l, font:F_MET, color:C.muted}); y += 22;
+    });
+    y += 22;
+
+    // segment + growth band
+    var segL = wrapAt(F_VAL, val("segment"), inner - 34);
+    var groL = wrapAt(F_MET, state.growth, inner - 34);
+    var busL = wrapAt(F_MET, "The " + val("business").replace(/^the\s+/i, ""), inner - 34);
+    var bandH = 16 + (15 + segL.length * 24) + 12 + (15 + groL.length * 20) + 12 + (15 + busL.length * 20) + 16;
+    ops.push({rect:true, x:IP, y:y, w:inner, h:bandH, fill:C.canary});
+    var by = y + 16;
+    ops.push({y:by+11, x:IP+17, text:"TARGET SEGMENT", font:F_LAB, color:C.ink, sp:1.5}); by += 15;
+    segL.forEach(function(l){ ops.push({y:by+18, x:IP+17, text:l, font:F_VAL, color:C.ink}); by += 24; });
+    by += 12;
+    ops.push({y:by+11, x:IP+17, text:"GROWTH STRATEGY", font:F_LAB, color:C.ink, sp:1.5}); by += 15;
+    groL.forEach(function(l){ ops.push({y:by+14, x:IP+17, text:l, font:F_MET, color:C.ink}); by += 20; });
+    by += 12;
+    ops.push({y:by+11, x:IP+17, text:"BUSINESS WE\u2019RE REALLY IN", font:F_LAB, color:C.ink, sp:1.5}); by += 15;
+    busL.forEach(function(l){ ops.push({y:by+14, x:IP+17, text:l, font:F_MET, color:C.ink}); by += 20; });
+    y += bandH + 24;
+
+    // value proposition
+    ops.push({y:y+11, x:IP, text:"CUSTOMER VALUE PROPOSITION", font:F_LAB, color:C.stamp, sp:1.5});
+    y += 20;
+    wrapAt(F_CVP, val("cvp"), inner).forEach(function(l){
+      ops.push({y:y+18, x:IP, text:l, font:F_CVP, color:C.ink}); y += 26;
+    });
+    y += 26;
+
+    // 2x2 grid
+    var gap = 16, colW = (inner - gap) / 2, qIn = colW - 36;
+    var hs = PS_META.map(function(m){ return quadHeight(m[0], pTags(m[0]), val("t_" + m[0]) || "\u2014", qIn); });
+    var rowH = [Math.max(hs[0], hs[1]), Math.max(hs[2], hs[3])];
+
+    PS_META.forEach(function(m, i){
+      var col = i % 2, row = Math.floor(i / 2);
+      var qx = IP + col * (colW + gap);
+      var qy = y + (row ? rowH[0] + gap : 0);
+      var h = rowH[row];
+      ops.push({rect:true, x:qx, y:qy, w:colW, h:h, fill:"#FFFFFF", stroke:C.rule});
+      var cy = qy + 20, cx = qx + 18;
+      ops.push({y:cy+22, x:cx, text:m[1], font:F_PN, color:C.ledger}); cy += 30;
+      wrapAt(F_PD, m[2], qIn).forEach(function(l){
+        ops.push({y:cy+11, x:cx, text:l, font:F_PD, color:C.muted}); cy += 15;
+      });
+      cy += 5;
+      ops.push({hrule:true, x:cx, y:cy, w:qIn});
+      cy += 12;
+      var tags = pTags(m[0]);
+      if (tags.length) {
+        var lc = layoutChips(tags, qIn, cx, cy);
+        lc.ops.forEach(function(o){ ops.push(o); });
+        cy += lc.rows * 25 + 5;
+      }
+      wrapAt(F_ACT, val("t_" + m[0]) || "\u2014", qIn).forEach(function(l){
+        ops.push({y:cy+16, x:cx, text:l, font:F_ACT, color:C.ink}); cy += 22;
+      });
+    });
+    y += rowH[0] + gap + rowH[1] + 26;
+
+    // critique strip
+    var qLines = CRITIQUE.map(function(q){ return wrapAt(F_CQ, q, inner - 74); });
+    var cH = 18 + 16 + 10;
+    qLines.forEach(function(ls){ cH += ls.length * 21 + 11; });
+    cH += 6;
+    ops.push({rect:true, x:IP, y:y, w:inner, h:cH, fill:C.ink});
+    var qy2 = y + 18;
+    ops.push({y:qy2+11, x:IP+22, text:"ANSWER ALL FOUR IN YOUR REPLY", font:F_LAB, color:C.canary, sp:1.5});
+    qy2 += 26;
+    qLines.forEach(function(ls, i){
+      ops.push({y:qy2+15, x:IP+22, text:String(i+1), font:'700 15px ' + MONO, color:C.canary});
+      ls.forEach(function(l, j){
+        ops.push({y:qy2+15+j*21, x:IP+48, text:l, font:F_CQ, color:C.paper});
+      });
+      qy2 += ls.length * 21 + 11;
+    });
+    y += cH + 20;
+
+    ops.push({y:y+12, x:IP, text:val("analyst") + " \u00B7 " + date, font:F_FT, color:C.muted});
+    y += 20 + IP;
+
+    var cv = $("info");
+    var isc = fitScale(IW, y);
+    cv.width = Math.round(IW * isc); cv.height = Math.round(y * isc);
+    cv.style.maxWidth = IW + "px";
+    var ctx = cv.getContext("2d");
+    ctx.scale(isc, isc);
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = C.paper; ctx.fillRect(0, 0, IW, y);
+    ctx.strokeStyle = C.rule; ctx.lineWidth = 1; ctx.strokeRect(.5, .5, IW - 1, y - 1);
+
+    ops.forEach(function(o){
+      if (o.rect) {
+        ctx.fillStyle = o.fill; ctx.fillRect(o.x, o.y, o.w, o.h);
+        if (o.stroke) { ctx.strokeStyle = o.stroke; ctx.strokeRect(o.x + .5, o.y + .5, o.w - 1, o.h - 1); }
+      } else if (o.hrule) {
+        ctx.strokeStyle = C.rule; ctx.beginPath();
+        ctx.moveTo(o.x, o.y + .5); ctx.lineTo(o.x + o.w, o.y + .5); ctx.stroke();
+      } else if (o.chip) {
+        ctx.fillStyle = C.canary; ctx.fillRect(o.x, o.y, o.w, o.h);
+        ctx.fillStyle = C.ink; ctx.font = F_TAG;
+        ctx.fillText(o.text, o.x + 8, o.y + 15);
+      } else {
+        drawText(ctx, o);
+      }
+    });
+  }
+
+  /* ---------- completion badge ---------- */
+  function arcText(ctx, text, cx, cy, r, centerAngle, font, color, flip){
+    ctx.save();
+    ctx.font = font; ctx.fillStyle = color;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    var w = [], total = 0, i;
+    for (i = 0; i < text.length; i++){ var cw = ctx.measureText(text[i]).width + 3; w.push(cw); total += cw; }
+    var a = centerAngle + (flip ? total / r / 2 : -total / r / 2);
+    for (i = 0; i < text.length; i++){
+      var step = w[i] / r, ang = flip ? a - step / 2 : a + step / 2;
+      ctx.save();
+      ctx.translate(cx + r * Math.cos(ang), cy + r * Math.sin(ang));
+      ctx.rotate(flip ? ang - Math.PI / 2 : ang + Math.PI / 2);
+      ctx.fillText(text[i], 0, 0);
+      ctx.restore();
+      a = flip ? a - step : a + step;
+    }
+    ctx.restore();
+  }
+
+  function drawBadge(){
+    var S = 1000, cv = $("badge"), sc = fitScale(S, S);
+    cv.width = Math.round(S * sc); cv.height = Math.round(S * sc);
+    cv.style.maxWidth = S + "px";
+    var ctx = cv.getContext("2d");
+    ctx.scale(sc, sc);
+    ctx.textBaseline = "alphabetic";
+    var cx = S / 2, cy = S / 2;
+
+    ctx.fillStyle = C.paper; ctx.fillRect(0, 0, S, S);
+    function ring(r, wid, col){
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.lineWidth = wid; ctx.strokeStyle = col; ctx.stroke();
+    }
+    ring(468, 7, C.ink);
+    ring(450, 2, C.ink);
+    ctx.beginPath(); ctx.arc(cx, cy, 350, 0, Math.PI * 2);
+    ctx.fillStyle = C.canary; ctx.fill();
+    ring(350, 3, C.ink);
+
+    arcText(ctx, "ORGANIZATIONAL AND MARKETING STRATEGIES", cx, cy, 405,
+            -Math.PI / 2, '700 25px ' + MONO, C.ink, false);
+    arcText(ctx, "A LOCAL COMPANY ANALYSIS \u00B7 CHAPTER 2", cx, cy, 400,
+            Math.PI / 2, '700 21px ' + MONO, C.muted, true);
+
+    // small diamonds where the two arcs meet
+    [0, Math.PI].forEach(function(ang){
+      ctx.save();
+      ctx.translate(cx + 402 * Math.cos(ang), cy + 402 * Math.sin(ang));
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = C.stamp; ctx.fillRect(-9, -9, 18, 18);
+      ctx.restore();
+    });
+
+    // measure the whole stack first so it sits centred in the disc
+    var nm = val("analyst") || "You";
+    var size = nm.length > 22 ? 42 : 56;
+    var nameLines = wrapAt('700 ' + size + 'px ' + SERIF, nm, 560).slice(0, 2);
+    var forLine = "for a full four P\u2019s analysis of " + (val("company") || "a local company");
+    var coLines = wrapAt('400 19px ' + SANS, forLine, 520).slice(0, 3);
+    var blockH = 26 + 48 + nameLines.length * (size + 8) + 14 + 34 + coLines.length * 26 + 12 + 20;
+
+    ctx.textAlign = "center";
+    var y = cy - blockH / 2 + 14;
+
+    ctx.font = '700 17px ' + MONO; ctx.fillStyle = C.stamp;
+    var lbl = "BRIEF COMPLETE", lw = 0, i;
+    for (i = 0; i < lbl.length; i++) lw += ctx.measureText(lbl[i]).width + 5;
+    var lx = cx - lw / 2;
+    ctx.textAlign = "left";
+    for (i = 0; i < lbl.length; i++){
+      ctx.fillText(lbl[i], lx, y);
+      lx += ctx.measureText(lbl[i]).width + 5;
+    }
+    ctx.textAlign = "center";
+    y += 26;
+
+    ctx.font = '400 20px ' + SANS; ctx.fillStyle = C.ink;
+    ctx.fillText("Awarded to", cx, y + 22); y += 48;
+
+    ctx.font = '700 ' + size + 'px ' + SERIF; ctx.fillStyle = C.ink;
+    nameLines.forEach(function(l){ ctx.fillText(l, cx, y + size * 0.75); y += size + 8; });
+    y += 14;
+
+    ctx.beginPath(); ctx.moveTo(cx - 130, y); ctx.lineTo(cx + 130, y);
+    ctx.lineWidth = 2; ctx.strokeStyle = C.ink; ctx.stroke();
+    y += 34;
+
+    ctx.font = '400 19px ' + SANS; ctx.fillStyle = C.ink;
+    coLines.forEach(function(l){ ctx.fillText(l, cx, y); y += 26; });
+    y += 12;
+
+    ctx.font = '400 16px ' + MONO; ctx.fillStyle = C.ink;
+    ctx.fillText(new Date().toLocaleDateString(undefined, {year:"numeric", month:"long", day:"numeric"}), cx, y);
+    ctx.textAlign = "left";
+  }
+
+  /* ---------- text alternatives ---------- */
+  function briefText(){
+    var out = [];
+    buildBlocks().forEach(function(b){
+      if (b.t === "rule") return;
+      if (b.t === "title") out.push(b.v.toUpperCase());
+      else if (b.t === "head") out.push("", b.v);
+      else if (b.t === "pair") out.push("  " + b.k + ": " + (b.v || "\u2014"));
+      else out.push(b.v);
+    });
+    return out.join("\n");
+  }
+
+  function infoText(){
+    var out = ["THE FOUR P\u2019S OF MARKETING \u2014 " + val("company"),
+               val("town") + " \u00B7 " + orgType() + " \u00B7 " + industryLabel(), "",
+               "Target segment: " + val("segment"),
+               "Growth strategy: " + state.growth,
+               "Business we\u2019re really in: " + val("business"), "",
+               "Customer value proposition: " + val("cvp"), ""];
+    PS_META.forEach(function(m){
+      var tags = pTags(m[0]);
+      out.push(m[1].toUpperCase() + (tags.length ? " [" + tags.join(", ") + "]" : ""));
+      out.push("  " + (val("t_" + m[0]) || "\u2014"));
+    });
+    out.push("", "ANSWER ALL FOUR IN YOUR REPLY");
+    CRITIQUE.forEach(function(q, i){ out.push("  " + (i + 1) + ". " + q); });
+    out.push("", val("analyst") + " \u00B7 " + new Date().toLocaleDateString());
+    return out.join("\n");
+  }
+
+  function legacyCopy(t){
+    var ta = document.createElement("textarea");
+    ta.value = t;
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function wireCopy(btnId, getText){
+    $(btnId).addEventListener("click", function(){
+      var t = getText(), b = $(btnId), old = b.textContent;
+      function say(msg){
+        b.textContent = msg;
+        setTimeout(function(){ b.textContent = old; }, 2200);
+      }
+      // Clipboard access can be refused outright (an insecure origin, or a locked-down
+      // managed device). Fall back to the old selection trick, then to plain guidance.
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(
+          function(){ say("Copied"); },
+          function(){ say(legacyCopy(t) ? "Copied" : "Select the text below"); }
+        );
+      } else {
+        say(legacyCopy(t) ? "Copied" : "Select the text below");
+      }
+    });
+  }
+  wireCopy("copyBrief", briefText);
+  wireCopy("copyInfo", infoText);
+
+  /* ---------- saving ---------- */
+  function slug(){
+    return ((val("analyst") + "-" + val("company")).replace(/[^a-z0-9]+/gi, "-")
+      .replace(/^-|-$/g, "").toLowerCase()) || "ch2";
+  }
+  function saveCanvas(cv, name){
+    function done(){
+      exported = true;
+      $("savedNote").textContent = "Saved " + name + " \u2014 open your downloads or photos and confirm it\u2019s there.";
+    }
+    function grab(href, revoke){
+      var a = document.createElement("a");
+      a.href = href; a.download = name;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      if (revoke) setTimeout(function(){ URL.revokeObjectURL(href); }, 4000);
+      done();
+    }
+    if (cv.toBlob) cv.toBlob(function(b){ grab(URL.createObjectURL(b), true); }, "image/png");
+    else grab(cv.toDataURL("image/png"), false);
+  }
+  $("saveBrief").addEventListener("click", function(){ saveCanvas($("cert"), "org-marketing-strategies-" + slug() + ".png"); });
+  $("saveInfo").addEventListener("click", function(){ saveCanvas($("info"), "org-marketing-strategies-4ps-" + slug() + ".png"); });
+  $("saveBadge").addEventListener("click", function(){ saveCanvas($("badge"), "completion-badge-" + slug() + ".png"); });
+
+  $("restart").addEventListener("click", function(){
+    if (!confirm("Clear this brief and start a new one? Your current answers cannot be recovered.")) return;
+    exported = true;
+    location.reload();
+  });
+
+  window.addEventListener("beforeunload", function(e){
+    if (dirty && !exported) { e.preventDefault(); e.returnValue = ""; return ""; }
+  });
+
+  buildRail();
+  go(0);
+})();
+</script>
+</body>
+</html>
